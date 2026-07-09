@@ -250,15 +250,29 @@
   .feature-single .card{ aspect-ratio:4/5; }
 
   /* ---------- Slider (horizontal scroll for VK Fest) ---------- */
-  .slider{
-    display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory;
-    padding-bottom:10px; padding-left:32px; padding-right:32px;
-    width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
-    -webkit-overflow-scrolling:touch;
-    justify-content:center;
+  .swipe-hint{
+    display:flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--grey);
+    text-transform:uppercase; letter-spacing:0.04em; margin-bottom:14px;
   }
-  .slider .card{ flex:0 0 250px; scroll-snap-align:start; aspect-ratio:4/5; }
-  @media(min-width:700px){ .slider .card{ flex-basis:300px; } }
+  .swipe-hint .chev{ display:inline-block; color:var(--chroma); animation:swipe-nudge 1.4s ease-in-out infinite; }
+  @keyframes swipe-nudge{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(5px); } }
+  @media(min-width:700px){ .swipe-hint{ display:none; } }
+
+  .slider{
+    display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding-bottom:10px; -webkit-overflow-scrolling:touch;
+  }
+  .slider .card{ flex:0 0 68vw; scroll-snap-align:start; aspect-ratio:4/5; }
+  @media(min-width:520px){ .slider .card{ flex-basis:280px; } }
+  @media(min-width:700px){
+    .slider{
+      justify-content:center;
+      width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+      padding-left:32px; padding-right:32px;
+    }
+    .slider .card{ flex-basis:300px; }
+  }
 
   /* ---------- Services spec list ---------- */
   .spec-list{ border-top:1px solid var(--line); }
@@ -310,7 +324,7 @@
 
 <header>
   <div class="headbar">
-    <div class="brand">НАСТЮХА<span class="dot">_</span>AI</div>
+    <div class="brand">НАСТЯ МАЛАЯ</div>
     <nav>
       <a href="#character">Персонажи</a>
       <a href="#vk">VK Музыка</a>
@@ -410,6 +424,7 @@
     <div class="subblock" style="border-bottom:none; margin-bottom:0; padding-bottom:0;">
       <div class="subhead">VK Музыка <span class="x">×</span> VK Fest</div>
       <p class="block-desc">Для интерактивных экранов и активации «Сайкл» в зоне VK Музыки на VK Fest 2026 — с артистами LIDA, Клава Кока, Артур Пирожков, Крыли, MONA и Травма.</p>
+      <div class="swipe-hint">Листай карточки <span class="chev">→</span></div>
       <div class="slider" id="vkfest-grid"></div>
     </div>
   </div>
@@ -614,6 +629,7 @@
   document.getElementById('kirkorov-live').appendChild(buildCard(KIRKOROV_LIVE));
   document.getElementById('sqwozbab-grid').append(...SQWOZBAB_ITEMS.map(buildCard));
   document.getElementById('vkfest-grid').append(...VKFEST_ITEMS.map(buildCard));
+  document.getElementById('vkfest-grid').scrollLeft = 0;
   document.getElementById('creative-grid').append(...CREATIVE_ITEMS.map(buildCard));
 
   const io = new IntersectionObserver((entries) => {
